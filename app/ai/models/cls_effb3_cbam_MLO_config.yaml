@@ -1,0 +1,42 @@
+batch_size: 8
+best_fold: 1
+config_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
+  - simulado\models\cls_effb3_cbam_MLO_config.yaml
+cv_acc_mean: 1.0
+cv_acc_std: .nan
+cv_auc_mean: 1.0
+cv_f1_mean: 1.0
+cv_f1_std: .nan
+device: cpu
+dropout: 0.4
+encoder: efficientnet_b3
+fold_results:
+- best_auc: 1.0
+  fold: 1
+  val_acc: 1.0
+  val_f1: 1.0
+folds_run: 1
+image_size: 512
+lr: 0.0001
+mean:
+- 0.131
+- 0.131
+- 0.131
+model_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
+  - simulado\models\cls_effb3_cbam_MLO.pth
+n_folds: 5
+num_epochs: 60
+num_workers: 0
+patience: 15
+seed: 42
+std:
+- 0.231
+- 0.231
+- 0.231
+test_accuracy: 0.6
+test_auc: 0.6666666666666666
+test_f1: 0.75
+test_ratio: 0.15
+use_full_cv: false
+view: MLO
+weight_decay: 0.0001

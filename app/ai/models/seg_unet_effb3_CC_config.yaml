@@ -1,0 +1,39 @@
+batch_size: 4
+best_fold: 1
+config_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
+  - simulado\models\seg_unet_effb3_CC_config.yaml
+cv_dice_mean: 0.08211427927017212
+cv_dice_std: .nan
+cv_iou_mean: 0.04281500354409218
+cv_iou_std: .nan
+device: cuda
+encoder: efficientnet-b3
+fold_results:
+- fold: 1
+  val_dice: 0.08211427927017212
+  val_iou: 0.04281500354409218
+folds_run: 1
+image_size: 512
+loss: BCE+Dice (50/50)
+lr: 0.0001
+mean:
+- 0.131
+- 0.131
+- 0.131
+model_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
+  - simulado\models\seg_unet_effb3_CC.pth
+n_folds: 5
+num_epochs: 60
+num_workers: 0
+patience: 15
+seed: 42
+std:
+- 0.231
+- 0.231
+- 0.231
+test_dice: 0.03124023787677288
+test_iou: 0.01586797833442688
+test_ratio: 0.15
+use_full_cv: false
+view: CC
+weight_decay: 0.0001
