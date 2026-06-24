@@ -111,6 +111,16 @@ def run_study_analysis(db: Session, study_id: int):
                         prediction.processed_image_cc = img_rel
                         prediction.mask_path_cc = mask_rel
 
+                    # Guardar Grad-CAM (atributo transiente, no columna BD)
+                    gradcam_data = res[v].get("gradcam")
+                    if gradcam_data is not None and gradcam_data.max() > 0:
+                        gradcam_rel = os.path.join(rel_base_dir, f"{side}_{v}_gradcam.png").replace("\\", "/")
+                        cv2.imwrite(os.path.join(DATA_DIR, gradcam_rel), gradcam_data)
+                        if v == "mlo":
+                            prediction.gradcam_path_mlo = gradcam_rel
+                        else:
+                            prediction.gradcam_path_cc = gradcam_rel
+
                     # Guardar detecciones en memoria
                     for box in res[v]["boxes"]:
                         bx1, by1, bx2, by2 = [int(val) for val in box["xyxy"]]

@@ -18,6 +18,7 @@ class AcquisitionResponse(AcquisitionBase):
     study_date: date
     image_path: Optional[str] = None
     status: str
+    study_status: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 

@@ -132,14 +132,34 @@ async def create_acquisition(
     
     return {"message": "Registro exitoso", "study_id": study.id, "images_count": len(acquisitions)}
 
-@router.get("/history", response_model=list[AcquisitionResponse])
+@router.get("/history")
 def get_acquisitions_history(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(["technologist", "admin"]))
 ):
-    query = db.query(Acquisition)
-    # If technologist, only show their own history. Admin sees all.
+    query = db.query(Acquisition, Study).outerjoin(Study, Acquisition.study_id == Study.id)
     if current_user.role == "technologist":
         query = query.filter(Acquisition.technologist_id == current_user.id)
-        
-    return query.order_by(Acquisition.created_at.desc()).all()
+
+    rows = query.order_by(Acquisition.created_at.desc()).all()
+    result = []
+    for acq, study in rows:
+        result.append({
+            "id": acq.id,
+            "acquisition_code": acq.acquisition_code,
+            "patient_name": acq.patient_name,
+            "patient_age": acq.patient_age,
+            "patient_id": acq.patient_id,
+            "technologist_id": acq.technologist_id,
+            "study_id": acq.study_id,
+            "laterality": acq.laterality,
+            "view_type": acq.view_type,
+            "notes": acq.notes,
+            "image_path": acq.image_path,
+            "status": acq.status,
+            "study_status": study.status if study else None,
+            "study_date": acq.study_date,
+            "created_at": acq.created_at,
+            "updated_at": acq.updated_at,
+        })
+    return result

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.db.models import User
-from app.schemas.user import UserResponse, UserCreate
+from app.schemas.user import UserResponse, UserCreate, UserUpdate
 from app.api.dependencies import require_role
 from app.core.security import get_password_hash
 
@@ -32,6 +32,27 @@ def create_user(user: UserCreate, db: Session = Depends(get_db), current_user: U
     db.commit()
     db.refresh(new_user)
     return new_user
+
+@router.put("/{user_id}", response_model=UserResponse)
+def update_user(user_id: int, user_update: UserUpdate, db: Session = Depends(get_db), current_user: User = Depends(require_role(["admin"]))):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if user_update.full_name is not None:
+        user.full_name = user_update.full_name
+    if user_update.email is not None:
+        user.email = user_update.email or None
+    if user_update.role is not None:
+        user.role = user_update.role
+    if user_update.status is not None:
+        if user_update.status not in ["active", "inactive"]:
+            raise HTTPException(status_code=400, detail="Estado inválido. Use 'active' o 'inactive'")
+        user.status = user_update.status
+    if user_update.password:
+        user.password = get_password_hash(user_update.password)
+    db.commit()
+    db.refresh(user)
+    return user
 
 @router.patch("/{user_id}/status", response_model=UserResponse)
 def toggle_user_status(user_id: int, status_str: str, db: Session = Depends(get_db), current_user: User = Depends(require_role(["admin"]))):

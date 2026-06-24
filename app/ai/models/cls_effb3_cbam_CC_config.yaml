@@ -1,41 +1,39 @@
 batch_size: 8
 best_fold: 1
-config_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
-  - simulado\models\cls_effb3_cbam_CC_config.yaml
-cv_acc_mean: 0.6666666666666666
+config_path: C:\Users\laboratorioesan\Documents\proyecto-importante\models\cls_effb3_cbam_CC_config.yaml
+cv_acc_mean: 0.7202797202797203
 cv_acc_std: .nan
-cv_auc_mean: 1.0
-cv_f1_mean: 0.6666666666666666
+cv_auc_mean: 0.7855464159811986
+cv_f1_mean: 0.7236842105263158
 cv_f1_std: .nan
-device: cpu
+device: cuda
 dropout: 0.4
 encoder: efficientnet_b3
 fold_results:
-- best_auc: 1.0
+- best_auc: 0.7855464159811986
   fold: 1
-  val_acc: 0.6666666666666666
-  val_f1: 0.6666666666666666
+  val_acc: 0.7202797202797203
+  val_f1: 0.7236842105263158
 folds_run: 1
 image_size: 512
 lr: 0.0001
 mean:
-- 0.131
-- 0.131
-- 0.131
-model_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
-  - simulado\models\cls_effb3_cbam_CC.pth
+- 0.485
+- 0.485
+- 0.485
+model_path: C:\Users\laboratorioesan\Documents\proyecto-importante\models\cls_effb3_cbam_CC.pth
 n_folds: 5
 num_epochs: 60
 num_workers: 0
 patience: 15
 seed: 42
 std:
-- 0.231
-- 0.231
-- 0.231
-test_accuracy: 0.5
-test_auc: 0.0
-test_f1: 0.6666666666666666
+- 0.229
+- 0.229
+- 0.229
+test_accuracy: 0.7256637168141593
+test_auc: 0.8126177024482109
+test_f1: 0.6868686868686869
 test_ratio: 0.15
 use_full_cv: false
 view: CC

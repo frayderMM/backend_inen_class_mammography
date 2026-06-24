@@ -1,38 +1,36 @@
 batch_size: 4
 best_fold: 1
-config_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
-  - simulado\models\seg_unet_effb3_MLO_config.yaml
-cv_dice_mean: 0.32050124804178876
+config_path: C:\Users\laboratorioesan\Documents\proyecto-importante\models\seg_unet_effb3_MLO_config.yaml
+cv_dice_mean: 0.5028162285323359
 cv_dice_std: .nan
-cv_iou_mean: 0.2146275987227758
+cv_iou_mean: 0.37144986886738074
 cv_iou_std: .nan
-device: cpu
+device: cuda
 encoder: efficientnet-b3
 fold_results:
 - fold: 1
-  val_dice: 0.32050124804178876
-  val_iou: 0.2146275987227758
+  val_dice: 0.5028162285323359
+  val_iou: 0.37144986886738074
 folds_run: 1
 image_size: 512
 loss: BCE+Dice (50/50)
 lr: 0.0001
 mean:
-- 0.131
-- 0.131
-- 0.131
-model_path: c:\Users\mezam\OneDrive\Documentos\ESAN\2026-1\CAPSTONE PROJECT I\proyecto-inen-prueba-dataweb\proyecto
-  - simulado\models\seg_unet_effb3_MLO.pth
+- 0.485
+- 0.485
+- 0.485
+model_path: C:\Users\laboratorioesan\Documents\proyecto-importante\models\seg_unet_effb3_MLO.pth
 n_folds: 5
 num_epochs: 60
 num_workers: 0
 patience: 15
 seed: 42
 std:
-- 0.231
-- 0.231
-- 0.231
-test_dice: 0.30212976535161334
-test_iou: 0.20402608811855316
+- 0.229
+- 0.229
+- 0.229
+test_dice: 0.5523544902342462
+test_iou: 0.417977029127219
 test_ratio: 0.15
 use_full_cv: false
 view: MLO

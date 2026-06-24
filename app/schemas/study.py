@@ -32,6 +32,10 @@ class WorklistResponse(StudyResponse):
     image_l_mlo: Optional[str] = None
     image_r_cc: Optional[str] = None
     image_r_mlo: Optional[str] = None
+    acq_id_l_cc: Optional[int] = None
+    acq_id_l_mlo: Optional[int] = None
+    acq_id_r_cc: Optional[int] = None
+    acq_id_r_mlo: Optional[int] = None
 
 class DetectionSchema(BaseModel):
     view_type: str
@@ -57,3 +61,11 @@ class FeedbackRequest(BaseModel):
     new_status: str
     adjusted_class: Optional[str] = None
     predictions: Optional[List[PredictionSchema]] = None
+
+class QualityReviewItem(BaseModel):
+    acquisition_id: int
+    status: str  # "approved" or "rejected"
+    notes: Optional[str] = None
+
+class QualityReviewRequest(BaseModel):
+    reviews: List[QualityReviewItem]

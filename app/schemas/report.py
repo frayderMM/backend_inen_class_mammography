@@ -43,3 +43,17 @@ class ReportHistoryItem(ReportResponse):
     image_l_mlo: Optional[str] = None
     image_r_cc: Optional[str] = None
     image_r_mlo: Optional[str] = None
+    mask_l_cc: Optional[str] = None
+    mask_l_mlo: Optional[str] = None
+    mask_r_cc: Optional[str] = None
+    mask_r_mlo: Optional[str] = None
+    pred_class_l: Optional[str] = None
+    prob_normal_l: Optional[float] = None
+    prob_benign_l: Optional[float] = None
+    prob_malignant_l: Optional[float] = None
+    pred_class_r: Optional[str] = None
+    prob_normal_r: Optional[float] = None
+    prob_benign_r: Optional[float] = None
+    prob_malignant_r: Optional[float] = None
+    detections_l: list = []
+    detections_r: list = []

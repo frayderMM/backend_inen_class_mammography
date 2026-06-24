@@ -190,6 +190,38 @@ class Pipeline:
         print(f'Modelos cargados en {self.device}')
         print(f'Pesos AUC: MLO={self._auc_w["MLO"]:.3f}  CC={self._auc_w["CC"]:.3f}')
 
+    def _compute_grad_cam(self, model: '_EfficientNetCBAM', tensor: torch.Tensor) -> np.ndarray:
+        """Grad-CAM heatmap desde el último bloque de atención del clasificador."""
+        activations: dict = {}
+        gradients:   dict = {}
+
+        def _fwd(m, inp, out):
+            activations['feat'] = out
+
+        def _bwd(m, gin, gout):
+            gradients['feat'] = gout[0]
+
+        h1 = model.cbam.register_forward_hook(_fwd)
+        h2 = model.cbam.register_full_backward_hook(_bwd)
+        try:
+            model.zero_grad()
+            logit = model(tensor).squeeze()
+            logit.backward()
+            feat    = activations['feat'].squeeze(0).detach()   # (C, H, W)
+            grad    = gradients['feat'].squeeze(0).detach()     # (C, H, W)
+            weights = grad.mean(dim=(1, 2))                     # (C,)
+            cam     = torch.relu((weights[:, None, None] * feat).sum(0)).cpu().numpy()
+            if cam.max() > 0:
+                cam /= cam.max()
+            return (cv2.resize(cam, (IMG_SIZE, IMG_SIZE)) * 255).astype(np.uint8)
+        except Exception as exc:
+            print(f'[GradCAM] Error: {exc}')
+            return np.zeros((IMG_SIZE, IMG_SIZE), dtype=np.uint8)
+        finally:
+            h1.remove()
+            h2.remove()
+            model.zero_grad()
+
     def run(self, mlo_path=None, cc_path=None, lateral='R',
             cls_thr=0.5, seg_thr=0.5, det_conf=0.25):
         """
@@ -237,6 +269,9 @@ class Pipeline:
             prob  = torch.sigmoid(logit).item()
             label = 'MALIGNANT' if prob >= cls_thr else 'BENIGN'
 
+            # Grad-CAM (segunda pasada CON gradientes)
+            gradcam = self._compute_grad_cam(self._models[f'cls_{v}'], ten)
+
             # Segmentacion
             with torch.no_grad():
                 seg_logit = self._models[f'seg_{v}'](ten)
@@ -256,13 +291,16 @@ class Pipeline:
                         'conf': float(box.conf[0]),
                         'cls':  self._models[f'det_{v}'].names[int(box.cls[0])]
                     })
+            if len(boxes) > 1:
+                boxes = [max(boxes, key=lambda b: b['conf'])]
 
             result[v] = {
-                'prob' : prob,
-                'label': label,
-                'boxes': boxes,
-                'mask' : mask,
-                'image': img,
+                'prob'   : prob,
+                'label'  : label,
+                'boxes'  : boxes,
+                'mask'   : mask,
+                'image'  : img,
+                'gradcam': gradcam,
             }
             probs.append(prob)
             weights.append(self._auc_w[view])
